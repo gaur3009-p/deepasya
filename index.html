@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepasya Studio | Handmade Artisan Soaps, Candles & Gift Hampers</title>
+    <meta name="description" content="Deepasya Studio offers handmade artisan soaps, scented candles, wax melts, and curated gift hampers. Premium quality, thoughtful packaging, customizable gifts.">
+    <meta name="keywords" content="handmade soaps, artisan candles, wax melts, gift hampers, natural skincare, Deepasya, Indian clay soaps, organic bath products, Mother's Day gifts">
+    <meta property="og:title" content="Deepasya Studio | Handmade With Love">
+    <meta property="og:description" content="Premium handmade artisan soaps, candles, and gift hampers. Thoughtfully curated for the most special moments.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://deepasya.studio">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'playfair': ['Playfair Display', 'serif'],
+                        'inter': ['Inter', 'sans-serif'],
+                        'script': ['Great Vibes', 'cursive'],
+                    },
+                    colors: {
+                        'deepasya': {
+                            50: '#fdf2f4', 100: '#fce7eb', 200: '#f9d0d9', 300: '#f4a9b8',
+                            400: '#ec7a94', 500: '#e05278', 600: '#c9365e', 700: '#a8274b',
+                            800: '#8c2443', 900: '#77223d', 950: '#420e1e',
+                        },
+                        'cream': '#faf6f1', 'gold': '#c9a96e', 'sage': '#8b9a7d', 'clay': '#b87d5a', 'charcoal': '#2d2d2d',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #faf6f1; }
+        ::-webkit-scrollbar-thumb { background: #c9a96e; border-radius: 4px; }
+        html.lenis, html.lenis body { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto !important; }
+        .fade-up { opacity: 0; transform: translateY(30px); }
+        .product-card { transition: all 0.4s cubic-bezier(0.4,0,0.2,1); }
+        .product-card:hover { transform: translateY(-8px); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15); }
+        .product-card .add-btn { transform: translateY(100%); opacity: 0; transition: all 0.3s ease; }
+        .product-card:hover .add-btn { transform: translateY(0); opacity: 1; }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-15px)} }
+        .float-anim { animation: float 5s ease-in-out infinite; }
+        .float-anim-d { animation: float 5s ease-in-out 2.5s infinite; }
+        @keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+        .marquee-track { animation: marquee 25s linear infinite; }
+        .cart-drawer { transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.4,0,0.2,1); }
+        .cart-drawer.open { transform: translateX(0); }
+        .cart-overlay { opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+        .cart-overlay.open { opacity: 1; pointer-events: all; }
+        .mobile-menu { transform: translateX(-100%); transition: transform 0.4s cubic-bezier(0.4,0,0.2,1); }
+        .mobile-menu.open { transform: translateX(0); }
+        .nav-sticky { backdrop-filter: blur(20px); background: rgba(250,246,241,0.92); }
+        .toast { position: fixed; top: 100px; right: 20px; background: white; border-radius: 12px; padding: 16px 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 12px; min-width: 300px; z-index: 9997; transform: translateX(120%); opacity: 0; transition: all 0.4s cubic-bezier(0.4,0,0.2,1); border-left: 4px solid #a8274b; }
+        .toast.show { transform: translateX(0); opacity: 1; }
+        .toast.success { border-left-color: #22c55e; }
+        .category-card::before { content:''; position:absolute; inset:0; background: linear-gradient(to top, rgba(0,0,0,0.7), transparent); opacity: 0.7; transition: opacity 0.3s; }
+        .category-card:hover::before { opacity: 0.9; }
+        .category-card .cat-text { transform: translateY(10px); transition: all 0.3s; }
+        .category-card:hover .cat-text { transform: translateY(0); }
+        .insta-item::after { content:''; position:absolute; inset:0; background: rgba(168,39,75,0); transition: background 0.3s; }
+        .insta-item:hover::after { background: rgba(168,39,75,0.5); }
+        .insta-item .insta-icon { position:absolute; top:50%; left:50%; transform: translate(-50%,-50%) scale(0); transition: transform 0.3s cubic-bezier(0.68,-0.55,0.265,1.55); z-index:2; }
+        .insta-item:hover .insta-icon { transform: translate(-50%,-50%) scale(1); }
+        .search-overlay { opacity: 0; pointer-events: none; transition: all 0.3s; }
+        .search-overlay.active { opacity: 1; pointer-events: all; }
+        .quick-modal { opacity: 0; pointer-events: none; transition: all 0.3s; }
+        .quick-modal.active { opacity: 1; pointer-events: all; }
+        .quick-modal .q-content { transform: scale(0.9); transition: transform 0.3s; }
+        .quick-modal.active .q-content { transform: scale(1); }
+
+        /* LOADER - Auto dismiss with CSS fallback */
+        .loader { position: fixed; inset: 0; z-index: 10000; background: #faf6f1; display: flex; align-items: center; justify-content: center; transition: opacity 0.6s ease, visibility 0.6s ease; }
+        .loader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+        .loader-bar { width: 200px; height: 3px; background: #fce7eb; border-radius: 3px; overflow: hidden; margin-top: 24px; }
+        .loader-bar-inner { width: 0%; height: 100%; background: #a8274b; border-radius: 3px; animation: loadBar 1.5s ease forwards; }
+        @keyframes loadBar { 0%{width:0%} 50%{width:70%} 100%{width:100%} }
+
+        /* CRITICAL: Auto-hide loader after 2 seconds max as CSS fallback */
+        @keyframes autoHideLoader { 0%{opacity:1;visibility:visible} 85%{opacity:1;visibility:visible} 100%{opacity:0;visibility:hidden} }
+        .loader { animation: autoHideLoader 2s ease forwards; }
+        .loader.done { animation: none; opacity: 0; visibility: hidden; }
+
+        .filter-btn.active { background: #a8274b; color: white; border-color: #a8274b; }
+    </style>
+
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Organization","name":"Deepasya Studio","url":"https://deepasya.studio","description":"Handmade artisan soaps, candles, wax melts, and curated gift hampers. Premium quality with thoughtful packaging.","sameAs":["https://www.instagram.com/deepasya_studio"],"contactPoint":{"@type":"ContactPoint","telephone":"+91-76199-20006","contactType":"customer service","availableLanguage":["English","Hindi"]}}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebSite","name":"Deepasya Studio","url":"https://deepasya.studio","potentialAction":{"@type":"SearchAction","target":"https://deepasya.studio/search?q={search_term_string}","query-input":"required name=search_term_string"}}
+    </script>
+<base target="_blank">
+<base target="_blank">
+</head>
+<body class="font-inter bg-cream text-charcoal overflow-x-hidden">
+
+    <!-- Loader - Auto dismisses after 2 seconds via CSS, JS will hide it earlier if loaded -->
+    <div class="loader" id="loader">
+        <div class="text-center">
+            <div class="font-script text-6xl md:text-8xl text-deepasya-700 mb-2">Deepasya</div>
+            <div class="font-playfair text-sm text-charcoal/50 tracking-[0.3em] uppercase">Handmade With Love</div>
+            <div class="loader-bar mx-auto">
+                <div class="loader-bar-inner"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay fixed inset-0 bg-black/40 z-[998]" id="cartOverlay" onclick="toggleCart()"></div>
+
+    <!-- Cart Drawer -->
+    <div class="cart-drawer fixed top-0 right-0 h-full w-full max-w-md bg-white z-[999] shadow-2xl flex flex-col" id="cartDrawer">
+        <div class="p-6 border-b border-deepasya-100 flex items-center justify-between">
+            <h2 class="font-playfair text-2xl font-semibold">Your Cart</h2>
+            <button onclick="toggleCart()" class="p-2 hover:bg-deepasya-50 rounded-full transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+        </div>
+        <div class="flex-1 overflow-y-auto p-6" id="cartItems">
+            <div class="text-center py-12 text-charcoal/50">
+                <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="mx-auto mb-4 opacity-30"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                <p class="font-playfair text-lg">Your cart is empty</p>
+                <p class="text-sm mt-2">Add some beautiful products!</p>
+            </div>
+        </div>
+        <div class="p-6 border-t border-deepasya-100 bg-deepasya-50/50">
+            <div class="flex justify-between mb-2 text-sm">
+                <span>Subtotal</span>
+                <span class="font-semibold" id="cartSubtotal">Rs.0</span>
+            </div>
+            <div class="flex justify-between mb-4 text-sm text-charcoal/60">
+                <span>Shipping</span>
+                <span id="shippingText">Free above Rs.999</span>
+            </div>
+            <div class="flex justify-between mb-6 text-lg font-semibold font-playfair">
+                <span>Total</span>
+                <span id="cartTotal">Rs.0</span>
+            </div>
+            <button onclick="checkout()" class="w-full bg-deepasya-700 hover:bg-deepasya-800 text-white py-4 rounded-xl font-semibold transition-all text-sm">
+                Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div class="quick-modal fixed inset-0 bg-black/50 z-[1000] flex items-center justify-center p-4" id="quickModal" onclick="closeQuickView(event)">
+        <div class="q-content bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()" id="quickContent"></div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu fixed top-0 left-0 h-full w-80 bg-white z-[999] shadow-2xl overflow-y-auto" id="mobileMenu">
+        <div class="p-6 border-b border-deepasya-100 flex items-center justify-between">
+            <span class="font-script text-3xl text-deepasya-700">Deepasya</span>
+            <button onclick="toggleMobileMenu()" class="p-2 hover:bg-deepasya-50 rounded-full">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+        </div>
+        <nav class="p-6 space-y-1">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl hover:bg-deepasya-50 font-medium transition-colors">Home</a>
+            <a href="#products" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl hover:bg-deepasya-50 font-medium transition-colors">Shop</a>
+            <a href="#categories" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl hover:bg-deepasya-50 font-medium transition-colors">Collections</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl hover:bg-deepasya-50 font-medium transition-colors">Our Story</a>
+            <a href="#reviews" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl hover:bg-deepasya-50 font-medium transition-colors">Reviews</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl hover:bg-deepasya-50 font-medium transition-colors">Contact</a>
+        </nav>
+        <div class="p-6 border-t border-deepasya-100">
+            <a href="https://www.instagram.com/deepasya_studio" target="_blank" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-deepasya-50 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                <span>@deepasya_studio</span>
+            </a>
+            <a href="tel:+917619920006" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-deepasya-50 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span>+91 76199 20006</span>
+            </a>
+        </div>
+    </div>
+    <div class="fixed inset-0 bg-black/30 z-[998] opacity-0 pointer-events-none transition-opacity" id="mobileOverlay" onclick="toggleMobileMenu()"></div>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay fixed inset-0 bg-white/95 z-[60] flex items-center justify-center" id="searchOverlay">
+        <button onclick="hideSearch()" class="absolute top-6 right-6 p-2 hover:bg-deepasya-50 rounded-full">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+        <div class="w-full max-w-2xl px-6">
+            <input type="text" placeholder="Search products..." class="w-full text-3xl md:text-5xl font-playfair border-b-2 border-deepasya-200 bg-transparent py-4 focus:outline-none focus:border-deepasya-600 transition-colors placeholder:text-charcoal/20" id="searchInput" oninput="handleSearch(this.value)">
+            <div class="mt-8 space-y-4" id="searchResults"></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <button onclick="toggleMobileMenu()" class="lg:hidden p-2 hover:bg-deepasya-50 rounded-xl transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                </button>
+
+                <a href="#home" class="flex items-center gap-2">
+                    <span class="font-script text-4xl text-deepasya-700">Deepasya</span>
+                    <span class="hidden sm:block text-[10px] uppercase tracking-[0.3em] text-charcoal/50 font-inter mt-2">Handmade With Love</span>
+                </a>
+
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="#home" class="text-sm font-medium hover:text-deepasya-600 transition-colors relative group">Home<span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-deepasya-600 transition-all group-hover:w-full"></span></a>
+                    <a href="#products" class="text-sm font-medium hover:text-deepasya-600 transition-colors relative group">Shop<span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-deepasya-600 transition-all group-hover:w-full"></span></a>
+                    <a href="#categories" class="text-sm font-medium hover:text-deepasya-600 transition-colors relative group">Collections<span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-deepasya-600 transition-all group-hover:w-full"></span></a>
+                    <a href="#about" class="text-sm font-medium hover:text-deepasya-600 transition-colors relative group">Our Story<span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-deepasya-600 transition-all group-hover:w-full"></span></a>
+                    <a href="#contact" class="text-sm font-medium hover:text-deepasya-600 transition-colors relative group">Contact<span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-deepasya-600 transition-all group-hover:w-full"></span></a>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <button class="p-2 hover:bg-deepasya-50 rounded-xl transition-colors hidden sm:block" onclick="showSearch()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    </button>
+                    <button class="p-2 hover:bg-deepasya-50 rounded-xl transition-colors relative" onclick="toggleCart()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                        <span class="absolute -top-1 -right-1 w-5 h-5 bg-deepasya-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center" id="cartBadge">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-cream via-deepasya-50/20 to-cream"></div>
+        <div class="absolute top-32 right-0 w-96 h-96 bg-deepasya-200/30 rounded-full blur-3xl float-anim"></div>
+        <div class="absolute bottom-20 left-0 w-72 h-72 bg-gold/10 rounded-full blur-3xl float-anim-d"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8 z-10">
+                <div class="inline-flex items-center gap-2 bg-deepasya-100 text-deepasya-800 px-4 py-2 rounded-full text-sm font-medium">
+                    <span class="w-2 h-2 bg-deepasya-600 rounded-full animate-pulse"></span>
+                    New Summer Collection Available
+                </div>
+
+                <h1 class="font-playfair text-5xl sm:text-6xl lg:text-7xl leading-[1.1] text-charcoal">
+                    Handmade With <br>
+                    <span class="text-deepasya-700 italic">Love & Care</span>
+                </h1>
+
+                <p class="text-lg text-charcoal/60 max-w-lg leading-relaxed">
+                    Discover our curated collection of artisan soaps, scented candles, and thoughtful gift hampers. Each piece is crafted to make your moments special.
+                </p>
+
+                <div class="flex flex-wrap gap-4">
+                    <a href="#products" class="inline-flex items-center gap-2 bg-deepasya-700 text-white px-8 py-4 rounded-full font-semibold hover:bg-deepasya-800 transition-all hover:shadow-xl text-sm">
+                        <span>Shop Now</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </a>
+                    <a href="#about" class="inline-flex items-center gap-2 border-2 border-charcoal text-charcoal px-8 py-4 rounded-full font-semibold hover:bg-charcoal hover:text-white transition-all text-sm">
+                        Our Story
+                    </a>
+                </div>
+
+                <div class="flex gap-8 pt-8 border-t border-charcoal/10">
+                    <div>
+                        <div class="font-playfair text-3xl font-bold text-deepasya-700">10K+</div>
+                        <div class="text-sm text-charcoal/50">Happy Customers</div>
+                    </div>
+                    <div>
+                        <div class="font-playfair text-3xl font-bold text-deepasya-700">50+</div>
+                        <div class="text-sm text-charcoal/50">Artisan Products</div>
+                    </div>
+                    <div>
+                        <div class="font-playfair text-3xl font-bold text-deepasya-700">4.9</div>
+                        <div class="text-sm text-charcoal/50">Average Rating</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative lg:h-[600px] flex items-center justify-center">
+                <div class="absolute inset-0 bg-gradient-to-tr from-deepasya-100/50 to-transparent rounded-3xl"></div>
+                <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=600&h=700&fit=crop" 
+                     alt="Deepasya Handmade Products Collection" 
+                     class="relative z-10 rounded-3xl shadow-2xl object-cover w-full h-full max-w-md mx-auto hero-img"
+                     style="transform: perspective(1000px) rotateY(-5deg);">
+
+                <div class="absolute -left-4 top-20 bg-white p-4 rounded-2xl shadow-lg z-20 float-anim hidden lg:block">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-deepasya-100 rounded-full flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-deepasya-600"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-sm">100% Natural</div>
+                            <div class="text-xs text-charcoal/50">Organic Ingredients</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="absolute -right-4 bottom-20 bg-white p-4 rounded-2xl shadow-lg z-20 float-anim-d hidden lg:block">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-gold/20 rounded-full flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gold"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/></svg>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-sm">Gift Ready</div>
+                            <div class="text-xs text-charcoal/50">Premium Packaging</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-charcoal/30">
+            <span class="text-xs uppercase tracking-widest">Scroll</span>
+            <div class="w-6 h-10 border-2 border-charcoal/20 rounded-full flex justify-center pt-2">
+                <div class="w-1.5 h-3 bg-deepasya-600 rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee Banner -->
+    <div class="bg-deepasya-700 py-4 overflow-hidden">
+        <div class="marquee-track flex whitespace-nowrap">
+            <span class="text-white/90 text-sm font-medium mx-8 flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg> Free Shipping on Orders Above Rs.999</span>
+            <span class="text-white/90 text-sm font-medium mx-8 flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.6C11.5 4.7 14.4 4 17 4h.5A3.5 3.5 0 0 0 21 7.5v.5a3.5 3.5 0 0 1-3.5 3.5H17"/><path d="M11 20v-9"/><path d="M11 11a4 4 0 0 1 4-4h.5A3.5 3.5 0 0 0 19 10.5v.5a3.5 3.5 0 0 1-3.5 3.5H15a4 4 0 0 1-4-4z"/></svg> 100% Natural & Organic</span>
+            <span class="text-white/90 text-sm font-medium mx-8 flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Thoughtful Premium Packaging</span>
+            <span class="text-white/90 text-sm font-medium mx-8 flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg> Customizable Gift Options</span>
+            <span class="text-white/90 text-sm font-medium mx-8 flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> Handmade With Love</span>
+            <span class="text-white/90 text-sm font-medium mx-8 flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg> Free Shipping on Orders Above Rs.999</span>
+            <span class="text-white/90 text-sm font-medium mx-8 flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.6C11.5 4.7 14.4 4 17 4h.5A3.5 3.5 0 0 0 21 7.5v.5a3.5 3.5 0 0 1-3.5 3.5H17"/><path d="M11 20v-9"/><path d="M11 11a4 4 0 0 1 4-4h.5A3.5 3.5 0 0 0 19 10.5v.5a3.5 3.5 0 0 1-3.5 3.5H15a4 4 0 0 1-4-4z"/></svg> 100% Natural & Organic</span>
+            <span class="text-white/90 text-sm font-medium mx-8 flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Thoughtful Premium Packaging</span>
+            <span class="text-white/90 text-sm font-medium mx-8 flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg> Customizable Gift Options</span>
+            <span class="text-white/90 text-sm font-medium mx-8 flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> Handmade With Love</span>
+        </div>
+    </div>
+
+    <!-- Categories Section -->
+    <section id="categories" class="py-24 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-up">
+                <span class="text-gold text-sm uppercase tracking-[0.3em] font-medium">Explore</span>
+                <h2 class="font-playfair text-4xl sm:text-5xl mt-3 text-charcoal">Our Collections</h2>
+                <p class="text-charcoal/50 mt-4 max-w-2xl mx-auto">Curated categories for every mood and moment. Find the perfect artisan product for yourself or your loved ones.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <a href="#products" onclick="filterProducts('soap')" class="category-card relative h-80 rounded-2xl overflow-hidden group cursor-pointer fade-up">
+                    <img src="https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?w=400&h=500&fit=crop" alt="Artisan Soaps" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="cat-text absolute bottom-0 left-0 right-0 p-6 text-white z-10">
+                        <div class="font-playfair text-2xl font-bold">Artisan Soaps</div>
+                        <div class="text-sm text-white/80 mt-1">Natural & Nourishing</div>
+                    </div>
+                </a>
+
+                <a href="#products" onclick="filterProducts('candle')" class="category-card relative h-80 rounded-2xl overflow-hidden group cursor-pointer fade-up">
+                    <img src="https://images.unsplash.com/photo-1602825389660-3f9749873e20?w=400&h=500&fit=crop" alt="Scented Candles" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="cat-text absolute bottom-0 left-0 right-0 p-6 text-white z-10">
+                        <div class="font-playfair text-2xl font-bold">Scented Candles</div>
+                        <div class="text-sm text-white/80 mt-1">Ambiance & Aroma</div>
+                    </div>
+                </a>
+
+                <a href="#products" onclick="filterProducts('wax')" class="category-card relative h-80 rounded-2xl overflow-hidden group cursor-pointer fade-up">
+                    <img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?w=400&h=500&fit=crop" alt="Wax Melts" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="cat-text absolute bottom-0 left-0 right-0 p-6 text-white z-10">
+                        <div class="font-playfair text-2xl font-bold">Wax Melts</div>
+                        <div class="text-sm text-white/80 mt-1">Floral & Fragrant</div>
+                    </div>
+                </a>
+
+                <a href="#products" onclick="filterProducts('hamper')" class="category-card relative h-80 rounded-2xl overflow-hidden group cursor-pointer fade-up">
+                    <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=400&h=500&fit=crop" alt="Gift Hampers" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="cat-text absolute bottom-0 left-0 right-0 p-6 text-white z-10">
+                        <div class="font-playfair text-2xl font-bold">Gift Hampers</div>
+                        <div class="text-sm text-white/80 mt-1">Thoughtfully Curated</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-up">
+                <span class="text-gold text-sm uppercase tracking-[0.3em] font-medium">Shop</span>
+                <h2 class="font-playfair text-4xl sm:text-5xl mt-3 text-charcoal">Our Products</h2>
+                <p class="text-charcoal/50 mt-4 max-w-2xl mx-auto">Handcrafted with love using the finest natural ingredients.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3 mb-12 fade-up">
+                <button onclick="filterProducts('all')" class="filter-btn active px-6 py-2 rounded-full border border-deepasya-200 text-sm font-medium transition-all hover:border-deepasya-600" data-filter="all">All</button>
+                <button onclick="filterProducts('soap')" class="filter-btn px-6 py-2 rounded-full border border-deepasya-200 text-sm font-medium transition-all hover:border-deepasya-600" data-filter="soap">Soaps</button>
+                <button onclick="filterProducts('candle')" class="filter-btn px-6 py-2 rounded-full border border-deepasya-200 text-sm font-medium transition-all hover:border-deepasya-600" data-filter="candle">Candles</button>
+                <button onclick="filterProducts('wax')" class="filter-btn px-6 py-2 rounded-full border border-deepasya-200 text-sm font-medium transition-all hover:border-deepasya-600" data-filter="wax">Wax Melts</button>
+                <button onclick="filterProducts('hamper')" class="filter-btn px-6 py-2 rounded-full border border-deepasya-200 text-sm font-medium transition-all hover:border-deepasya-600" data-filter="hamper">Gift Hampers</button>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8" id="productsGrid">
+                <!-- Products will be rendered by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="fade-up">
+                    <span class="text-gold text-sm uppercase tracking-[0.3em] font-medium">Our Story</span>
+                    <h2 class="font-playfair text-4xl sm:text-5xl mt-3 text-charcoal mb-6">Crafted with Passion</h2>
+                    <p class="text-charcoal/60 leading-relaxed mb-6">
+                        Deepasya Studio was born from a simple belief — that everyday rituals deserve to be beautiful. 
+                        What started as a small kitchen experiment has grown into a beloved brand known for 
+                        artisan soaps, scented candles, and thoughtfully curated gift hampers.
+                    </p>
+                    <p class="text-charcoal/60 leading-relaxed mb-8">
+                        Every product is handmade in small batches using natural ingredients, 
+                        ensuring the highest quality and a personal touch in every piece.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-2xl">
+                            <div class="font-playfair text-3xl font-bold text-deepasya-700">100%</div>
+                            <div class="text-sm text-charcoal/50 mt-1">Natural Ingredients</div>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl">
+                            <div class="font-playfair text-3xl font-bold text-deepasya-700">Hand</div>
+                            <div class="text-sm text-charcoal/50 mt-1">Made With Love</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative fade-up">
+                    <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=600&h=700&fit=crop" alt="About Deepasya" class="rounded-3xl shadow-2xl object-cover w-full h-[500px]">
+                    <div class="absolute -bottom-6 -left-6 bg-deepasya-700 text-white p-6 rounded-2xl shadow-xl">
+                        <div class="font-script text-3xl">Est. 2020</div>
+                        <div class="text-sm text-white/80">Deepasya Studio</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-24 bg-deepasya-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-up">
+                <span class="text-white/60 text-sm uppercase tracking-[0.3em] font-medium">Testimonials</span>
+                <h2 class="font-playfair text-4xl sm:text-5xl mt-3 text-white">What Our Customers Say</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white/10 backdrop-blur-sm p-8 rounded-2xl fade-up">
+                    <div class="flex gap-1 mb-4">
+                        <span class="text-gold">★</span><span class="text-gold">★</span><span class="text-gold">★</span><span class="text-gold">★</span><span class="text-gold">★</span>
+                    </div>
+                    <p class="text-white/90 mb-6">"The soaps are absolutely divine! My skin has never felt better. The packaging is so elegant, perfect for gifting."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center text-white font-semibold">P</div>
+                        <div>
+                            <div class="text-white font-medium">Priya Sharma</div>
+                            <div class="text-white/50 text-sm">Delhi</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm p-8 rounded-2xl fade-up">
+                    <div class="flex gap-1 mb-4">
+                        <span class="text-gold">★</span><span class="text-gold">★</span><span class="text-gold">★</span><span class="text-gold">★</span><span class="text-gold">★</span>
+                    </div>
+                    <p class="text-white/90 mb-6">"Ordered a gift hamper for my mother's birthday. She loved it! The candles smell amazing and the presentation was beautiful."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center text-white font-semibold">R</div>
+                        <div>
+                            <div class="text-white font-medium">Rahul Mehta</div>
+                            <div class="text-white/50 text-sm">Mumbai</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm p-8 rounded-2xl fade-up">
+                    <div class="flex gap-1 mb-4">
+                        <span class="text-gold">★</span><span class="text-gold">★</span><span class="text-gold">★</span><span class="text-gold">★</span><span class="text-gold">★</span>
+                    </div>
+                    <p class="text-white/90 mb-6">"I've tried many handmade soaps, but Deepasya's quality is unmatched. The fragrances are subtle and natural. Highly recommend!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center text-white font-semibold">A</div>
+                        <div>
+                            <div class="text-white font-medium">Ananya Gupta</div>
+                            <div class="text-white/50 text-sm">Bangalore</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div class="fade-up">
+                    <span class="text-gold text-sm uppercase tracking-[0.3em] font-medium">Get In Touch</span>
+                    <h2 class="font-playfair text-4xl sm:text-5xl mt-3 text-charcoal mb-6">Let's Connect</h2>
+                    <p class="text-charcoal/60 leading-relaxed mb-8">
+                        Have a question or want to place a custom order? We'd love to hear from you!
+                    </p>
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-deepasya-100 rounded-full flex items-center justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-deepasya-600"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            </div>
+                            <div>
+                                <div class="font-medium">Phone</div>
+                                <a href="tel:+917619920006" class="text-charcoal/60 hover:text-deepasya-600 transition-colors">+91 76199 20006</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-deepasya-100 rounded-full flex items-center justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-deepasya-600"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                            </div>
+                            <div>
+                                <div class="font-medium">Instagram</div>
+                                <a href="https://www.instagram.com/deepasya_studio" target="_blank" class="text-charcoal/60 hover:text-deepasya-600 transition-colors">@deepasya_studio</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-lg fade-up">
+                    <form onsubmit="handleContact(event)">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Name</label>
+                                <input type="text" required class="w-full px-4 py-3 rounded-xl border border-deepasya-200 focus:border-deepasya-600 focus:outline-none transition-colors" placeholder="Your name">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Email</label>
+                                <input type="email" required class="w-full px-4 py-3 rounded-xl border border-deepasya-200 focus:border-deepasya-600 focus:outline-none transition-colors" placeholder="your@email.com">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Message</label>
+                                <textarea rows="4" required class="w-full px-4 py-3 rounded-xl border border-deepasya-200 focus:border-deepasya-600 focus:outline-none transition-colors resize-none" placeholder="Your message..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-deepasya-700 hover:bg-deepasya-800 text-white py-4 rounded-xl font-semibold transition-all">
+                                Send Message
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="font-script text-4xl text-deepasya-400 mb-4">Deepasya</div>
+                    <p class="text-white/50 text-sm leading-relaxed">Handmade artisan soaps, candles, and gift hampers crafted with love for your special moments.</p>
+                </div>
+                <div>
+                    <div class="font-semibold mb-4">Quick Links</div>
+                    <div class="space-y-2">
+                        <a href="#home" class="block text-white/50 hover:text-white text-sm transition-colors">Home</a>
+                        <a href="#products" class="block text-white/50 hover:text-white text-sm transition-colors">Shop</a>
+                        <a href="#about" class="block text-white/50 hover:text-white text-sm transition-colors">Our Story</a>
+                        <a href="#contact" class="block text-white/50 hover:text-white text-sm transition-colors">Contact</a>
+                    </div>
+                </div>
+                <div>
+                    <div class="font-semibold mb-4">Categories</div>
+                    <div class="space-y-2">
+                        <a href="#products" onclick="filterProducts('soap')" class="block text-white/50 hover:text-white text-sm transition-colors">Artisan Soaps</a>
+                        <a href="#products" onclick="filterProducts('candle')" class="block text-white/50 hover:text-white text-sm transition-colors">Scented Candles</a>
+                        <a href="#products" onclick="filterProducts('wax')" class="block text-white/50 hover:text-white text-sm transition-colors">Wax Melts</a>
+                        <a href="#products" onclick="filterProducts('hamper')" class="block text-white/50 hover:text-white text-sm transition-colors">Gift Hampers</a>
+                    </div>
+                </div>
+                <div>
+                    <div class="font-semibold mb-4">Contact</div>
+                    <div class="space-y-2 text-sm text-white/50">
+                        <p>WhatsApp: +91 76199 20006</p>
+                        <p>Instagram: @deepasya_studio</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <div class="text-white/30 text-sm">© 2024 Deepasya Studio. All rights reserved.</div>
+                <div class="text-white/30 text-sm">Handmade with ❤️ in India</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // ===== PRODUCT DATA =====
+        const products = [
+            { id: 1, name: "Rose Clay Soap", category: "soap", price: 249, image: "https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?w=400&h=400&fit=crop", description: "Handcrafted with pink clay and rose essential oil for gentle cleansing." },
+            { id: 2, name: "Lavender Candle", category: "candle", price: 499, image: "https://images.unsplash.com/photo-1602825389660-3f9749873e20?w=400&h=400&fit=crop", description: "Soothing lavender scent in a beautiful glass jar. 40+ hours burn time." },
+            { id: 3, name: "Vanilla Wax Melts", category: "wax", price: 299, image: "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=400&h=400&fit=crop", description: "Sweet vanilla fragrance wax melts for your burner. Pack of 6." },
+            { id: 4, name: "Self Care Hamper", category: "hamper", price: 1299, image: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=400&h=400&fit=crop", description: "Curated hamper with soap, candle, and bath salts in premium packaging." },
+            { id: 5, name: "Charcoal Detox Soap", category: "soap", price: 279, image: "https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?w=400&h=400&fit=crop", description: "Activated charcoal soap for deep cleansing and detoxification." },
+            { id: 6, name: "Jasmine Candle", category: "candle", price: 549, image: "https://images.unsplash.com/photo-1602825389660-3f9749873e20?w=400&h=400&fit=crop", description: "Exotic jasmine fragrance in an elegant ceramic holder." },
+            { id: 7, name: "Rose Wax Melts", category: "wax", price: 299, image: "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=400&h=400&fit=crop", description: "Romantic rose scented wax melts. Pack of 6." },
+            { id: 8, name: "Bridal Gift Hamper", category: "hamper", price: 1999, image: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=400&h=400&fit=crop", description: "Luxurious bridal hamper with assorted soaps, candles, and skincare." },
+        ];
+
+        let cart = [];
+        let currentFilter = 'all';
+
+        // ===== LOADER =====
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                const loader = document.getElementById('loader');
+                if (loader) {
+                    loader.classList.add('done');
+                }
+            }, 1500);
+        });
+
+        // Fallback: hide loader after 3 seconds max
+        setTimeout(function() {
+            const loader = document.getElementById('loader');
+            if (loader) {
+                loader.classList.add('done');
+            }
+        }, 3000);
+
+        // ===== RENDER PRODUCTS =====
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('productsGrid');
+            if (!grid) return;
+
+            const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+
+            grid.innerHTML = filtered.map(product => `
+                <div class="product-card bg-white rounded-2xl overflow-hidden shadow-sm border border-deepasya-100 fade-up">
+                    <div class="relative h-64 overflow-hidden group">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <button onclick="quickView(${product.id})" class="absolute top-4 right-4 w-10 h-10 bg-white/90 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                        </button>
+                    </div>
+                    <div class="p-5">
+                        <div class="text-xs text-deepasya-600 font-medium uppercase tracking-wider mb-1">${product.category}</div>
+                        <h3 class="font-playfair text-lg font-semibold text-charcoal mb-2">${product.name}</h3>
+                        <p class="text-charcoal/50 text-sm mb-4 line-clamp-2">${product.description}</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-playfair text-xl font-bold text-deepasya-700">Rs.${product.price}</span>
+                            <button onclick="addToCart(${product.id})" class="add-btn bg-deepasya-700 hover:bg-deepasya-800 text-white px-4 py-2 rounded-full text-sm font-medium transition-all">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Re-trigger fade-up animations for new elements
+            if (typeof gsap !== 'undefined') {
+                gsap.utils.toArray('#productsGrid .fade-up').forEach(el => {
+                    gsap.fromTo(el, 
+                        { opacity: 0, y: 30 },
+                        { opacity: 1, y: 0, duration: 0.6, scrollTrigger: { trigger: el, start: 'top 85%' } }
+                    );
+                });
+            }
+        }
+
+        // ===== FILTER PRODUCTS =====
+        function filterProducts(category) {
+            currentFilter = category;
+
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.filter === category) {
+                    btn.classList.add('active');
+                }
+            });
+
+            renderProducts(category);
+        }
+
+        // ===== CART FUNCTIONS =====
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            updateCart();
+            showToast(product.name + ' added to cart!', 'success');
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCart();
+        }
+
+        function updateQuantity(productId, delta) {
+            const item = cart.find(item => item.id === productId);
+            if (!item) return;
+
+            item.quantity += delta;
+            if (item.quantity <= 0) {
+                removeFromCart(productId);
+                return;
+            }
+            updateCart();
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById('cartItems');
+            const cartBadge = document.getElementById('cartBadge');
+            const cartSubtotal = document.getElementById('cartSubtotal');
+            const cartTotal = document.getElementById('cartTotal');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            if (cartBadge) cartBadge.textContent = totalItems;
+            if (cartSubtotal) cartSubtotal.textContent = 'Rs.' + subtotal;
+            if (cartTotal) cartTotal.textContent = 'Rs.' + subtotal;
+
+            if (cartItems) {
+                if (cart.length === 0) {
+                    cartItems.innerHTML = `
+                        <div class="text-center py-12 text-charcoal/50">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="mx-auto mb-4 opacity-30"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                            <p class="font-playfair text-lg">Your cart is empty</p>
+                            <p class="text-sm mt-2">Add some beautiful products!</p>
+                        </div>
+                    `;
+                } else {
+                    cartItems.innerHTML = cart.map(item => `
+                        <div class="flex gap-4 mb-4 pb-4 border-b border-deepasya-100">
+                            <img src="${item.image}" alt="${item.name}" class="w-20 h-20 object-cover rounded-xl">
+                            <div class="flex-1">
+                                <h4 class="font-medium text-sm">${item.name}</h4>
+                                <div class="text-deepasya-700 font-semibold text-sm mt-1">Rs.${item.price}</div>
+                                <div class="flex items-center gap-2 mt-2">
+                                    <button onclick="updateQuantity(${item.id}, -1)" class="w-6 h-6 rounded-full border border-deepasya-200 flex items-center justify-center text-xs hover:bg-deepasya-50">-</button>
+                                    <span class="text-sm font-medium w-6 text-center">${item.quantity}</span>
+                                    <button onclick="updateQuantity(${item.id}, 1)" class="w-6 h-6 rounded-full border border-deepasya-200 flex items-center justify-center text-xs hover:bg-deepasya-50">+</button>
+                                    <button onclick="removeFromCart(${item.id})" class="ml-auto text-red-500 text-xs hover:underline">Remove</button>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cartDrawer');
+            const overlay = document.getElementById('cartOverlay');
+            if (drawer && overlay) {
+                drawer.classList.toggle('open');
+                overlay.classList.toggle('open');
+            }
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                showToast('Your cart is empty!', 'error');
+                return;
+            }
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const message = cart.map(item => `${item.name} x${item.quantity} - Rs.${item.price * item.quantity}`).join('%0A');
+            const url = `https://wa.me/917619920006?text=New Order:%0A%0A${message}%0A%0ATotal: Rs.${total}`;
+            window.open(url, '_blank');
+        }
+
+        // ===== QUICK VIEW =====
+        function quickView(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const modal = document.getElementById('quickModal');
+            const content = document.getElementById('quickContent');
+
+            if (content) {
+                content.innerHTML = `
+                    <div class="grid md:grid-cols-2">
+                        <div class="h-64 md:h-auto">
+                            <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover rounded-t-2xl md:rounded-l-2xl md:rounded-tr-none">
+                        </div>
+                        <div class="p-8">
+                            <div class="text-xs text-deepasya-600 font-medium uppercase tracking-wider mb-2">${product.category}</div>
+                            <h3 class="font-playfair text-2xl font-bold text-charcoal mb-4">${product.name}</h3>
+                            <p class="text-charcoal/60 mb-6">${product.description}</p>
+                            <div class="font-playfair text-3xl font-bold text-deepasya-700 mb-6">Rs.${product.price}</div>
+                            <button onclick="addToCart(${product.id}); closeQuickView();" class="w-full bg-deepasya-700 hover:bg-deepasya-800 text-white py-4 rounded-xl font-semibold transition-all">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (modal) modal.classList.add('active');
+        }
+
+        function closeQuickView(event) {
+            if (event && event.target !== event.currentTarget) return;
+            const modal = document.getElementById('quickModal');
+            if (modal) modal.classList.remove('active');
+        }
+
+        // ===== MOBILE MENU =====
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const overlay = document.getElementById('mobileOverlay');
+            if (menu && overlay) {
+                menu.classList.toggle('open');
+                overlay.style.opacity = menu.classList.contains('open') ? '1' : '0';
+                overlay.style.pointerEvents = menu.classList.contains('open') ? 'all' : 'none';
+            }
+        }
+
+        // ===== SEARCH =====
+        function showSearch() {
+            const overlay = document.getElementById('searchOverlay');
+            if (overlay) {
+                overlay.classList.add('active');
+                document.getElementById('searchInput')?.focus();
+            }
+        }
+
+        function hideSearch() {
+            const overlay = document.getElementById('searchOverlay');
+            if (overlay) {
+                overlay.classList.remove('active');
+            }
+        }
+
+        function handleSearch(query) {
+            const results = document.getElementById('searchResults');
+            if (!results) return;
+
+            if (!query.trim()) {
+                results.innerHTML = '';
+                return;
+            }
+
+            const filtered = products.filter(p => 
+                p.name.toLowerCase().includes(query.toLowerCase()) ||
+                p.description.toLowerCase().includes(query.toLowerCase())
+            );
+
+            results.innerHTML = filtered.map(product => `
+                <a href="#products" onclick="hideSearch(); filterProducts('${product.category}')" class="flex items-center gap-4 p-4 rounded-xl hover:bg-deepasya-50 transition-colors">
+                    <img src="${product.image}" alt="${product.name}" class="w-16 h-16 object-cover rounded-lg">
+                    <div>
+                        <div class="font-medium">${product.name}</div>
+                        <div class="text-sm text-charcoal/50">Rs.${product.price}</div>
+                    </div>
+                </a>
+            `).join('');
+        }
+
+        // ===== TOAST =====
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <div class="w-8 h-8 rounded-full ${type === 'success' ? 'bg-green-100' : 'bg-red-100'} flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${type === 'success' ? 'text-green-600' : 'text-red-600'}">
+                        ${type === 'success' 
+                            ? '<path d="M20 6 9 17l-5-5"/>' 
+                            : '<circle cx="12" cy="12" r="10"/><line x1="15" x2="9" y1="9" y2="15"/><line x1="9" x2="15" y1="9" y2="15"/>'
+                        }
+                    </svg>
+                </div>
+                <div class="font-medium text-sm">${message}</div>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 400);
+            }, 3000);
+        }
+
+        // ===== CONTACT FORM =====
+        function handleContact(event) {
+            event.preventDefault();
+            showToast('Message sent successfully!', 'success');
+            event.target.reset();
+        }
+
+        // ===== NAVBAR SCROLL =====
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (navbar) {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('nav-sticky');
+                } else {
+                    navbar.classList.remove('nav-sticky');
+                }
+            }
+        });
+
+        // ===== GSAP ANIMATIONS =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // Render products
+            renderProducts();
+
+            // Initialize GSAP animations if available
+            if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+                gsap.registerPlugin(ScrollTrigger);
+
+                // Fade up animations
+                gsap.utils.toArray('.fade-up').forEach(el => {
+                    gsap.fromTo(el, 
+                        { opacity: 0, y: 30 },
+                        { 
+                            opacity: 1, y: 0, 
+                            duration: 0.6, 
+                            scrollTrigger: { trigger: el, start: 'top 85%' }
+                        }
+                    );
+                });
+
+                // Hero image animation
+                gsap.fromTo('.hero-img', 
+                    { opacity: 0, scale: 0.9, rotateY: -15 },
+                    { opacity: 1, scale: 1, rotateY: -5, duration: 1, delay: 0.5, ease: 'power2.out' }
+                );
+            }
+
+            // Initialize Lucide icons if available
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        });
+    </script>
+</body>
+</html>
